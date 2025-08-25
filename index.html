@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --text: #202124;
+      --muted: #70757a;
+      --input-bg: #fff;
+      --input-border: #dfe1e5;
+      --input-shadow: rgba(32, 33, 36, 0.28);
+      --btn-bg: #f8f9fa;
+      --btn-border: #dadce0;
+      --link: #1a73e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --text: #e8eaed;
+        --muted: #9aa0a6;
+        --input-bg: #1f1f1f;
+        --input-border: #3c4043;
+        --input-shadow: rgba(0, 0, 0, 0.6);
+        --btn-bg: #2a2a2a;
+        --btn-border: #3c4043;
+        --link: #8ab4f8;
+      }
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.4 Arial, Helvetica, sans-serif;
+    }
+    .page {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      padding: 12px 18px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .header a { color: var(--text); text-decoration: none; }
+    .header a:hover { text-decoration: underline; }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--muted);
+      display: inline-block;
+    }
+
+    /* Main */
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .logo {
+      font-size: clamp(48px, 9vw, 92px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      user-select: none;
+      margin: 60px 0 22px;
+      font-family: Product Sans, Google Sans, Arial, Helvetica, sans-serif;
+    }
+    /* Faux 'Google' logo using colored spans */
+    .logo span:nth-child(1){ color:#4285f4; }
+    .logo span:nth-child(2){ color:#ea4335; }
+    .logo span:nth-child(3){ color:#fbbc05; }
+    .logo span:nth-child(4){ color:#4285f4; }
+    .logo span:nth-child(5){ color:#34a853; }
+    .logo span:nth-child(6){ color:#ea4335; }
+
+    .search {
+      width: min(600px, 90vw);
+    }
+    .search-bar {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      box-shadow: none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .search-bar:focus-within {
+      box-shadow: 0 1px 6px var(--input-shadow);
+      border-color: rgba(223,225,229,0);
+    }
+    .icon { width: 20px; height: 20px; opacity: .6; }
+    input[type="text"] {
+      flex: 1;
+      font-size: 16px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      min-width: 0;
+    }
+    .buttons { text-align: center; margin-top: 22px; }
+    .buttons button {
+      background: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--btn-border);
+      border-radius: 4px;
+      padding: 8px 14px;
+      margin: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .buttons button:hover {
+      border-color: #c6c6c6;
+    }
+    .lang { color: var(--muted); font-size: 13px; margin-top: 18px; }
+    .lang a { color: var(--link); text-decoration: none; }
+    .lang a:hover { text-decoration: underline; }
+
+    /* Footer */
+    .footer {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-top, .footer-bottom {
+      padding: 14px 24px;
+      border-top: 1px solid var(--input-border);
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      justify-content: space-between;
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .links a { color: inherit; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header" role="navigation" aria-label="Top">
+      <a href="#">Gmail</a>
+      <a href="#">Images</a>
+      <span class="avatar" title="Profile"></span>
+    </header>
+
+    <main class="main">
+      <h1 class="logo" aria-label="Google">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+      </h1>
+
+      <!-- The form actually searches Google -->
+      <form class="search" action="https://www.google.com/search" method="GET" role="search" aria-label="Search Google">
+        <div class="search-bar">
+          <!-- magnifier icon (svg) -->
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.57-4.23 6.5 6.5 0 1 0-6.5 6.5 6.471 6.471 0 0 0 4.23-1.57l.27.28v.79l4.25 4.25c.41.41 1.09.41 1.5 0s.41-1.09 0-1.5L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <label for="q" class="visually-hidden">Search</label>
+          <input id="q" name="q" type="text" autocomplete="off" spellcheck="false" aria-label="Search" autofocus />
+          <!-- mic icon (decorative) -->
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2zM11 19.93V22h2v-2.07A8.001 8.001 0 0 0 20 13h-2a6 6 0 1 1-12 0H4a8.001 8.001 0 0 0 7 6.93z"/></svg>
+      
+        </div>
+        <div class="buttons">
+          <button type="submit">Google Search</button>
+          <!-- Lucky works by including the btnI param -->
+          <button type="submit" name="btnI" value="1">I'm Feeling Lucky</button>
+        </div>
+        <p class="lang">Google offered in:
+          <a href="#">বাংলা</a>
+          · <a href="#">हिन्दी</a>
+          · <a href="#">اردو</a>
+        </p>
+      </form>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer-top">Bangladesh</div>
+      <div class="footer-bottom">
+        <div class="links">
+          <a href="#">About</a>
+          <a href="#">Advertising</a>
+          <a href="#">Business</a>
+          <a href="#">How Search works</a>
+        </div>
+        <div class="links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Settings</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <style>
+    /* Visually hidden utility for accessible labels */
+    .visually-hidden {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap; border: 0; padding: 0; margin: -1px;
+    }
+  </style>
+
+  <script>
+    // Allow pressing Enter anywhere in the page to focus the search
+    document.addEventListener('keydown', (e) => {
+      if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const active = document.activeElement;
+        const typingInInput = active && (active.tagName === 'INPUT' || active.isContentEditable);
+        if (!typingInInput) {
+          const q = document.getElementById('q');
+          q.focus();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
